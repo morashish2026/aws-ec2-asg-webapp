@@ -37,7 +37,7 @@ jobs:
         run: docker build -t portfolio-webapp:${{ github.sha }} ./app
 
       - name: Run Trivy Vulnerability Scanner
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: portfolio-webapp:${{ github.sha }}
           format: table
