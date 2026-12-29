@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 env:
-  AWS_REGION: us-east-1
+  AWS_REGION: ap-south-1
   TF_WORKING_DIR: infra/envs/dev
 
 jobs:
@@ -24,8 +24,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
-          cache-dependency-path: app/package-lock.json
 
       - name: Install & Test
         working-directory: app
@@ -37,7 +35,7 @@ jobs:
         run: docker build -t portfolio-webapp:${{ github.sha }} ./app
 
       - name: Run Trivy Vulnerability Scanner
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: portfolio-webapp:${{ github.sha }}
           format: table
